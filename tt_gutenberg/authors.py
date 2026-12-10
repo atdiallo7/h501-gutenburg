@@ -8,24 +8,7 @@ def _clean_names(names):
 
 
 def translation_counts(by_languages=True, alias=True):
-    '''
-    Count translations for each author (or author alias).
-
-    Parameters
-    ----------
-    by_languages : bool, optional
-        If True (default), count the distinct languages an author's works
-        are available in. If False, count every (work, language) edition.
-    alias : bool, optional
-        If True (default), group by the author's alias; authors without an
-        alias are left out. If False, group by the author's name.
-
-    Returns
-    -------
-    pandas.Series
-        Translation counts indexed by alias (or author), sorted from most to
-        fewest translations, with ties in alphabetical order.
-    '''
+  
     data = author_languages()
     name_column = "alias" if alias else "author"
     data[name_column] = _clean_names(data[name_column])
@@ -44,11 +27,5 @@ def translation_counts(by_languages=True, alias=True):
 def list_authors(by_languages=True, alias=True):
     '''
     List authors (or aliases) from most to fewest translations.
-
-    See `translation_counts` for what the arguments mean.
-
-    Returns
-    -------
-    list of str
     '''
     return translation_counts(by_languages, alias).index.tolist()
