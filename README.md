@@ -15,11 +15,20 @@ Then open *gutenberg.ipynb* with the `h501-gutenberg` kernel.
 
 ## package
 
-- `tt_gutenberg/data.py`: loads the authors, languages and metadata tables from the TidyTuesday URLs, and joins them into one row per (work, language) with the author's details.
+- `tt_gutenberg/data.py`: loads the authors, languages and metadata tables from the TidyTuesday URLs.
+- `tt_gutenberg/transform.py`: joins those tables into one row per (work, language) with the author's details, and cleans up blank names.
 - `tt_gutenberg/authors.py`: `list_authors(by_languages=True, alias=True)` returns author aliases from most to fewest translations. With `by_languages=True`, an author's translation count is the number of distinct languages their works are available in; with `by_languages=False`, every (work, language) edition counts. Authors without an alias are left out.
 
 ```python
 from tt_gutenberg.authors import *
 
 list_authors(by_languages=True, alias=True)
+```
+
+## tests
+
+The `tests` folder has unit tests that use a small made-up dataset (no download needed). Run them from the repository folder with:
+
+```
+python -m unittest -v
 ```

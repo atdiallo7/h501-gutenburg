@@ -1,17 +1,10 @@
-from tt_gutenberg.data import author_languages
-
-
-def _clean_names(names):
-    '''Strip whitespace and turn blank names into missing values.'''
-    names = names.astype("string").str.strip()
-    return names.mask(names == "")
+from tt_gutenberg.transform import author_languages, clean_names
 
 
 def translation_counts(by_languages=True, alias=True):
-  
     data = author_languages()
     name_column = "alias" if alias else "author"
-    data[name_column] = _clean_names(data[name_column])
+    data[name_column] = clean_names(data[name_column])
     data = data.dropna(subset=[name_column])
 
     grouped = data.groupby(name_column)["language"]
